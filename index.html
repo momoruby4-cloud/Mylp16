@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENTOS EX-109D — The Dark Isn't the Emergency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;900&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night-deep:#0F131E;
+    --night:#1B2233;
+    --night-soft:#2A3350;
+    --lantern:#FFB25B;
+    --lantern-soft:#FFD9A0;
+    --lantern-dim:#7A5B34;
+    --washi:#F3ECDD;
+    --washi-warm:#EBDFC5;
+    --ink:#2A2620;
+    --mist:#C7CEE0;
+    --mist-dim:#8A93AE;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--night-deep);
+    color:var(--mist);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{ font-family:'Zen Old Mincho', serif; font-weight:600; letter-spacing:0.01em; }
+  .mono{ font-family:'Space Mono', monospace; letter-spacing:0.02em; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- Light-cord divider ---------- */
+  .cord{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    padding:0 0 6px;
+  }
+  .cord .bead{ width:6px; height:6px; border-radius:50%; background:var(--lantern); box-shadow:0 0 10px 2px var(--lantern-soft); }
+  .cord .line{ width:64px; height:1px; background:linear-gradient(90deg, transparent, var(--lantern-dim), transparent); }
+
+  /* ---------- Disclosure bar ---------- */
+  .disclosure-bar{
+    background:var(--night-deep);
+    border-bottom:1px solid rgba(255,178,91,0.15);
+    text-align:center;
+    padding:10px 20px;
+    font-size:12px;
+    color:var(--mist-dim);
+    font-family:'Space Mono', monospace;
+  }
+  .disclosure-bar a{ color:var(--lantern); text-decoration:none; border-bottom:1px dotted var(--lantern-dim); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 38%, rgba(255,178,91,0.16), transparent 70%),
+      linear-gradient(180deg, var(--night-deep) 0%, #10141F 100%);
+    padding:80px 24px 60px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.25) 0, transparent 100%),
+                       radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.18) 0, transparent 100%),
+                       radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.15) 0, transparent 100%),
+                       radial-gradient(1.5px 1.5px at 40% 75%, rgba(255,255,255,0.2) 0, transparent 100%),
+                       radial-gradient(1px 1px at 10% 65%, rgba(255,255,255,0.15) 0, transparent 100%);
+    pointer-events:none;
+  }
+  .lantern-icon{ position:relative; width:120px; height:150px; margin:0 auto 34px; }
+  .lantern-icon .glow{
+    position:absolute; inset:-60px;
+    background:radial-gradient(circle, rgba(255,178,91,0.45), rgba(255,178,91,0) 70%);
+    filter:blur(4px);
+    animation:pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:0.75; transform:scale(1); }
+    50%{ opacity:1; transform:scale(1.08); }
+  }
+  .lantern-icon svg{ position:relative; z-index:2; }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--lantern);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(34px, 6vw, 62px);
+    color:var(--washi);
+    line-height:1.18;
+    max-width:820px;
+    margin:0 auto 18px;
+  }
+  .hero h1 em{ color:var(--lantern); font-style:normal; }
+  .hero p.lead{
+    font-size:18px;
+    color:var(--mist);
+    max-width:520px;
+    margin:0 auto 38px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--lantern);
+    color:#1B1204;
+    font-weight:600;
+    font-size:16px;
+    padding:16px 32px;
+    border-radius:2px;
+    text-decoration:none;
+    box-shadow:0 0 0 1px rgba(255,178,91,0.4), 0 12px 30px -10px rgba(255,178,91,0.55);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 0 0 1px rgba(255,178,91,0.6), 0 16px 34px -8px rgba(255,178,91,0.7); }
+  .btn svg{ width:16px; height:16px; }
+  .btn-note{
+    display:block; margin-top:14px;
+    font-family:'Space Mono', monospace;
+    font-size:12px; color:var(--mist-dim);
+  }
+
+  /* ---------- PROBLEM (dark) ---------- */
+  .section-dark{
+    background:var(--night);
+    padding:110px 0;
+    position:relative;
+  }
+  .section-dark::after{
+    content:"";
+    position:absolute; left:50%; top:0; bottom:0;
+    width:1px;
+    background:linear-gradient(180deg, transparent, rgba(255,178,91,0.25), transparent);
+    transform:translateX(-50%);
+    display:none;
+  }
+  .kicker{
+    font-family:'Space Mono', monospace;
+    font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--lantern);
+    margin-bottom:16px;
+  }
+  .section-dark h2, .section-mid h2{
+    color:var(--washi);
+    font-size:clamp(26px,3.6vw,38px);
+    max-width:640px;
+    margin-bottom:22px;
+  }
+  .section-dark p, .section-mid p{
+    max-width:600px;
+    font-size:16px;
+    color:var(--mist);
+  }
+  .section-dark p + p{ margin-top:14px; }
+
+  /* ---------- SPEC GRID ---------- */
+  .section-mid{
+    background:linear-gradient(180deg, var(--night) 0%, var(--night-soft) 100%);
+    padding:110px 0;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+    margin-top:56px;
+    background:rgba(255,178,91,0.12);
+  }
+  .card{
+    background:var(--night-soft);
+    padding:34px 28px;
+  }
+  .card .num{
+    font-family:'Space Mono', monospace;
+    font-size:26px;
+    color:var(--lantern);
+    margin-bottom:6px;
+  }
+  .card .unit{ font-size:12px; color:var(--mist-dim); font-family:'Space Mono', monospace; }
+  .card h3{
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--washi);
+    margin:14px 0 8px;
+  }
+  .card p{ font-size:13.5px; color:var(--mist-dim); }
+
+  @media(max-width:760px){ .grid{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:520px){ .grid{ grid-template-columns:1fr; } }
+
+  /* ---------- BRAND STORY (transition) ---------- */
+  .section-transition{
+    background:linear-gradient(180deg, var(--night-soft) 0%, var(--washi-warm) 100%);
+    padding:120px 0 100px;
+  }
+  .section-transition .kicker{ color:var(--lantern-dim); }
+  .section-transition h2{
+    color:var(--ink);
+    font-size:clamp(26px,3.6vw,38px);
+    max-width:640px;
+    margin-bottom:22px;
+  }
+  .section-transition p{
+    max-width:600px;
+    font-size:16px;
+    color:#4A4335;
+  }
+  .section-transition p + p{ margin-top:14px; }
+
+  /* ---------- COMPARISON (washi) ---------- */
+  .section-light{
+    background:var(--washi);
+    padding:110px 0;
+  }
+  .section-light .kicker{ color:var(--lantern-dim); }
+  .section-light h2{
+    color:var(--ink);
+    font-size:clamp(26px,3.6vw,38px);
+    max-width:640px;
+    margin-bottom:44px;
+  }
+  .compare-list{ display:flex; flex-direction:column; gap:0; border-top:1px solid rgba(42,38,32,0.15); }
+  .compare-item{
+    display:grid;
+    grid-template-columns:28px 1fr;
+    gap:18px;
+    padding:26px 0;
+    border-bottom:1px solid rgba(42,38,32,0.15);
+  }
+  .compare-item svg{ width:20px; height:20px; margin-top:2px; flex-shrink:0; }
+  .compare-item h4{
+    font-family:'Work Sans', sans-serif; font-weight:600; font-size:16px;
+    color:var(--ink); margin-bottom:6px;
+  }
+  .compare-item p{ font-size:14.5px; color:#5B5346; max-width:560px; }
+
+  /* ---------- FINAL CTA ---------- */
+  .section-final{
+    background:radial-gradient(ellipse 70% 60% at 50% 30%, rgba(255,178,91,0.35), transparent 70%), var(--washi-warm);
+    padding:130px 0 110px;
+    text-align:center;
+  }
+  .section-final h2{
+    color:var(--ink);
+    font-size:clamp(28px,4.2vw,46px);
+    max-width:640px;
+    margin:0 auto 18px;
+  }
+  .section-final p.lead{
+    color:#5B5346;
+    max-width:460px;
+    margin:0 auto 36px;
+    font-size:16px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--night-deep);
+    padding:56px 0 40px;
+    text-align:center;
+  }
+  footer p{
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    color:var(--mist-dim);
+    max-width:560px;
+    margin:0 auto 10px;
+    line-height:1.7;
+  }
+  footer .brand{
+    font-family:'Zen Old Mincho', serif;
+    color:var(--lantern);
+    font-size:15px;
+    margin-bottom:18px;
+  }
+
+  ::selection{ background:var(--lantern); color:#1B1204; }
+
+  @media (prefers-reduced-motion: reduce){
+    .lantern-icon .glow{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="disclosure-bar">
+  As an Amazon Associate, this page may earn from qualifying purchases. See <a href="#disclosure">full disclosure</a>.
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap" style="position:relative; z-index:2;">
+    <div class="lantern-icon" style="width:220px; height:260px;">
+      <div class="glow"></div>
+      <img src="ex109d-lit.png" alt="GENTOS EX-109D LED lantern, lit" style="position:relative; z-index:2; width:100%; height:100%; object-fit:contain;">
+    </div>
+    <div class="eyebrow">GENTOS EX-109D · Explorer Series</div>
+    <h1>The dark isn't the emergency.<br><em>Losing your only light source is.</em></h1>
+    <p class="lead">1,000 lumens when you need to see everything. 240 hours on low when you need to wait it out. One lantern engineered in Japan for the nights the power doesn't come back on time.</p>
+    <a class="btn" href="https://amzn.to/45hdmyY" target="_blank" rel="nofollow sponsored noopener">
+      See it on Amazon
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+    </a>
+    <span class="btn-note">Prime eligible · Check current price on product page</span>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section-dark">
+  <div class="wrap">
+    <div class="kicker">The Scenario</div>
+    <h2>Most flashlights are built for a five-minute walk to the car.<br>Not a three-day outage.</h2>
+    <p>Hurricanes, grid failures, earthquakes — the light you actually need in these situations isn't a narrow beam. It's a room. Somewhere your kids can see their hands, your pantry, your front door.</p>
+    <p>A phone flashlight kills your only way to check the news in about an hour. A cheap camping lantern is bright for one night, then dim by the second. Neither is designed around the actual math of an extended outage.</p>
+  </div>
+</section>
+
+<!-- SPEC GRID -->
+<section class="section-mid">
+  <div class="wrap">
+    <div class="kicker">What's Different</div>
+    <h2>Built around outage math, not campsite math.</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="num">1,000</div>
+        <div class="unit mono">LUMENS</div>
+        <h3>Full-room brightness</h3>
+        <p>360° output bright enough to light a whole room, not just the six feet in front of you.</p>
+      </div>
+      <div class="card">
+        <div class="num">240</div>
+        <div class="unit mono">HOURS · LOW MODE</div>
+        <h3>Runs for days, not hours</h3>
+        <p>Dial down to warm low output and it keeps going for the length of a real outage.</p>
+      </div>
+      <div class="card">
+        <div class="num">3×D</div>
+        <div class="unit mono">STANDARD BATTERIES</div>
+        <h3>No proprietary pack</h3>
+        <p>Runs on batteries you can buy anywhere — no dead lantern because a battery pack never got charged.</p>
+      </div>
+      <div class="card">
+        <div class="num">↕</div>
+        <div class="unit mono">REVERSIBLE SHADE</div>
+        <h3>Light down, not just up</h3>
+        <p>Lift the top cover off and hang it — light spills downward across the whole room instead of up at the ceiling.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <div class="unit mono">COLOR MODES</div>
+        <h3>Warm to daylight white</h3>
+        <p>Soft warm light for sleeping through an outage, daylight white when you need to actually work.</p>
+      </div>
+      <div class="card">
+        <div class="num">IP64</div>
+        <div class="unit mono">SPLASH / DUST RATED</div>
+        <h3>Storm-condition ready</h3>
+        <p>Rain, wind-blown grit, and damp basements don't take it out of service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section class="section-transition">
+  <div class="wrap">
+    <div class="kicker">Who Makes It</div>
+    <h2>A lighting company that designs for earthquakes and typhoons as a baseline, not an edge case.</h2>
+    <p>GENTOS has been designing flashlights and lanterns in Niigata, Japan since 1978 — a region that deals with heavy snow, typhoons, and seismic activity as a matter of course. Their gear is used by utility crews, railway workers, and construction teams who need lighting to simply work when conditions are bad.</p>
+    <p>The Explorer series carries that same standard into a lantern built for a household emergency kit rather than a job site.</p>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section-light">
+  <div class="wrap">
+    <div class="kicker">Before You Grab Just Any Lantern</div>
+    <h2>Three things most camping lanterns quietly get wrong.</h2>
+    <div class="compare-list">
+      <div class="compare-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B8843A" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div>
+          <h4>Brightness and runtime are usually a trade-off</h4>
+          <p>Crank up the lumens and most lanterns burn through power in a few hours. This one gives you both ends: full brightness when you need it, 240 hours when you need to conserve.</p>
+        </div>
+      </div>
+      <div class="compare-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B8843A" stroke-width="1.6"><path d="M12 3v18M5 12h14"/></svg>
+        <div>
+          <h4>Light that only goes up leaves the room dark</h4>
+          <p>A lot of "flip open" lanterns throw light straight upward at the ceiling. The reversible shade here lets light spread down and around a whole room.</p>
+        </div>
+      </div>
+      <div class="compare-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B8843A" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/></svg>
+        <div>
+          <h4>Rechargeable-only means one more thing to forget</h4>
+          <p>If it needs a wall outlet to top off, it's dead the one time you actually need it. Standard D batteries mean it's ready whenever your kit is.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section-final">
+  <div class="wrap">
+    <h2>Keep it somewhere you'll actually reach for it.</h2>
+    <p class="lead">Not buried in a bin in the garage. On the shelf by the door, next to the water and the radio.</p>
+    <a class="btn" href="https://amzn.to/45hdmyY" target="_blank" rel="nofollow sponsored noopener">
+      View GENTOS EX-109D on Amazon
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+    </a>
+    <div class="btn-note" style="margin-top:16px; color:#8a7f66;">Ships from Amazon · Eligible for Prime</div>
+  </div>
+</section>
+
+<footer id="disclosure">
+  <div class="wrap">
+    <div class="brand">GENTOS EX-109D</div>
+    <p>Affiliate Disclosure: This page contains affiliate links. If you purchase through a link on this page, we may earn a commission at no additional cost to you, as part of the Amazon Associates program. Product specifications (brightness, runtime, battery type, IP rating) are drawn from the manufacturer's published listing; always confirm current specs and price on the Amazon product page before purchasing.</p>
+    <p>© GENTOS is a trademark of its respective owner. This is an independent, unofficial resource page and is not affiliated with or endorsed by GENTOS Co., Ltd. or Amazon.</p>
+  </div>
+</footer>
+
+</body>
+</html>
